@@ -1,1 +1,1 @@
-# BMI-calculater
+# BMI-calculator
