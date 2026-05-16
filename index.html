@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BMI Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="wrapper">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">⚕</span>
+        <span class="logo-text">HealthMetric</span>
+      </div>
+      <p class="tagline">Know your body. Take control.</p>
+    </header>
+
+    <!-- CALCULATOR CARD -->
+    <main class="card">
+      <div class="card-left">
+        <h1 class="card-title">BMI<br/><span>Calculator</span></h1>
+        <p class="card-desc">Body Mass Index is a simple screening tool to assess whether you have a healthy body weight for your height and age.</p>
+
+        <div class="bmi-scale">
+          <p class="scale-label">BMI Scale Reference</p>
+          <div class="scale-bar">
+            <div class="scale-segment seg-under">
+              <span>Underweight</span>
+              <small>&lt; 18.5</small>
+            </div>
+            <div class="scale-segment seg-normal">
+              <span>Normal</span>
+              <small>18.5–24.9</small>
+            </div>
+            <div class="scale-segment seg-over">
+              <span>Overweight</span>
+              <small>25–29.9</small>
+            </div>
+            <div class="scale-segment seg-obese">
+              <span>Obese</span>
+              <small>≥ 30</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-right">
+        <form id="bmiForm" novalidate>
+
+          <!-- GENDER -->
+          <div class="form-group">
+            <label class="field-label">Gender</label>
+            <div class="gender-group">
+              <label class="gender-btn">
+                <input type="radio" name="gender" value="male" checked />
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="14" r="5"/><line x1="19" y1="5" x2="14.65" y2="9.35"/><polyline points="15 5 19 5 19 9"/></svg>
+                  Male
+                </span>
+              </label>
+              <label class="gender-btn">
+                <input type="radio" name="gender" value="female" />
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><line x1="12" y1="13" x2="12" y2="21"/><line x1="9" y1="18" x2="15" y2="18"/></svg>
+                  Female
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- AGE -->
+          <div class="form-group">
+            <label class="field-label" for="age">Age <span class="unit-tag">years</span></label>
+            <input type="number" id="age" placeholder="e.g. 25" min="5" max="120" required />
+            <span class="error-msg" id="ageError"></span>
+          </div>
+
+          <!-- UNIT TOGGLE -->
+          <div class="form-group">
+            <label class="field-label">Unit System</label>
+            <div class="unit-toggle">
+              <button type="button" class="toggle-btn active" id="metricBtn" onclick="switchUnit('metric')">Metric (kg / cm)</button>
+              <button type="button" class="toggle-btn" id="imperialBtn" onclick="switchUnit('imperial')">Imperial (lbs / ft)</button>
+            </div>
+          </div>
+
+          <!-- WEIGHT -->
+          <div class="form-group">
+            <label class="field-label" for="weight">Weight <span class="unit-tag" id="weightUnit">kg</span></label>
+            <input type="number" id="weight" placeholder="e.g. 70" min="1" step="0.1" required />
+            <span class="error-msg" id="weightError"></span>
+          </div>
+
+          <!-- HEIGHT -->
+          <div class="form-group" id="heightGroup">
+            <label class="field-label">Height <span class="unit-tag" id="heightUnit">cm</span></label>
+            <input type="number" id="heightCm" placeholder="e.g. 170" min="50" max="300" required />
+            <div id="heightImperial" class="height-imperial" style="display:none">
+              <input type="number" id="heightFt" placeholder="ft" min="1" max="9" />
+              <span>ft</span>
+              <input type="number" id="heightIn" placeholder="in" min="0" max="11" />
+              <span>in</span>
+            </div>
+            <span class="error-msg" id="heightError"></span>
+          </div>
+
+          <button type="submit" class="calc-btn">
+            <span>Calculate BMI</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+
+        </form>
+      </div>
+    </main>
+
+    <!-- RESULT SECTION -->
+    <section class="result-section" id="resultSection" aria-live="polite">
+      <div class="result-card" id="resultCard">
+
+        <div class="result-top">
+          <div class="bmi-display">
+            <span class="bmi-label">Your BMI</span>
+            <span class="bmi-value" id="bmiValue">--</span>
+            <span class="bmi-category" id="bmiCategory">–</span>
+          </div>
+          <div class="result-gauge" id="resultGauge">
+            <div class="gauge-bar">
+              <div class="gauge-fill" id="gaugeFill"></div>
+              <div class="gauge-needle" id="gaugeNeedle"></div>
+            </div>
+            <div class="gauge-labels">
+              <span>Underweight</span><span>Normal</span><span>Overweight</span><span>Obese</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-summary" id="resultSummary"></div>
+
+        <div class="advice-grid" id="adviceGrid"></div>
+
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>⚠ BMI is a screening tool, not a diagnostic measure. Consult a healthcare professional for medical advice.</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
